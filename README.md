@@ -18,7 +18,7 @@ Single-file HTML — no build step, no dependencies to install
 
 Hero / intro
 About
-Projects — MoodSyncher, Task Manager
+Projects — TTC Delay Predictor, skin lesion fairness, synthetic tabular data, MoodSyncher and other web apps
 Skills
 Experience & Education
 Contact

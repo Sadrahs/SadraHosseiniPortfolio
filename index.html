@@ -24,14 +24,51 @@
       { label: 'Contact', href: '#contact' },
     ];
 
-    const projects = [
+    const mlProjects = [
+      {
+        title: 'TTC Delay Predictor',
+        description: 'Predicts the chance and length of Toronto transit delays from 290,000+ delay records and weather data. A LightGBM model served by a FastAPI backend, with a React trip checker and delay map.',
+        highlights: [
+          '0.201 PR-AUC on unseen 2024 data, vs. 0.157 for a historical-rate baseline and 0.041 for random',
+          'Time-based splits to avoid leakage, with well-calibrated probabilities',
+          '57 Python tests, Docker, and CI on GitHub Actions',
+        ],
+        image: 'assets/ttc-trip-check.jpg',
+        imageAlt: 'TTC Delay Predictor trip check showing the chance of a delay on a route',
+        tech: ['Python', 'LightGBM', 'FastAPI', 'React', 'Docker', 'GitHub Actions'],
+        live: 'https://ttc-delay-web.onrender.com',
+        liveNote: 'First load can take about 30 seconds',
+        github: 'https://github.com/Sadrahs/TTCDelayPredict',
+        featured: true,
+      },
+      {
+        title: 'Fair Skin Lesion Classification',
+        description: 'Six-person team project on reducing bias across skin tones in a dermatology image classifier (about 11,100 images). I owned one of the three debiasing methods: reweighing and per-group decision thresholds.',
+        highlights: [
+          'Reweighing cut the VGG-16 malignant-detection gap between light and dark skin from 12.1 to 4.7 points, with no loss in accuracy',
+          'Per-group thresholds raised worst-group recall in all 9 models tested, at a cost of 1.3 to 6.5 accuracy points',
+        ],
+        tech: ['Python', 'PyTorch', 'ResNet-18', 'VGG-16'],
+        github: 'https://github.com/Jay-cen/EECS6320-SkinClassifier',
+      },
+      {
+        title: 'Synthetic Data for Imbalanced Tables',
+        description: 'Two-person project testing whether synthetic data helps when one class is rare. We compared SMOTENC, CTGAN, and TVAE against training on real data only.',
+        highlights: [
+          '3 datasets, 5 random seeds each, with an XGBoost classifier',
+          'Found no reliable gain from augmentation, and that more realistic synthetic data did not mean a better model',
+        ],
+        tech: ['Python', 'XGBoost', 'CTGAN', 'TVAE', 'imbalanced-learn'],
+      },
+    ];
+
+    const webProjects = [
       {
         title: 'MoodSyncher',
         description: "A full-stack web app that recommends movies based on how you're feeling. React 19 and TypeScript on the frontend, a Node/Express API, and a Python FastAPI service using the OpenAI SDK to generate mood-based recommendations, backed by MongoDB.",
         tech: ['React 19', 'TypeScript', 'Node.js', 'Express', 'Python', 'FastAPI', 'MongoDB', 'OpenAI SDK'],
         live: 'https://moodsyncher.netlify.app',
         github: 'https://github.com/sadrahs',
-        featured: true,
       },
       {
         title: 'Old Gram',
@@ -66,44 +103,50 @@
     ];
 
     const skillGroups = [
-      { title: 'Languages', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'C#', 'C/C++', 'SQL'] },
-      { title: 'Frameworks & Libraries', items: ['React', 'Node.js', 'Express', '.NET', 'FastAPI'] },
-      { title: 'Databases', items: ['MongoDB', 'SQL Server', 'MySQL'] },
-      { title: 'Tools & Platforms', items: ['Docker', 'Git', 'Linux', 'Bash'] },
+      { title: 'Languages', items: ['Python', 'SQL', 'JavaScript', 'TypeScript', 'Java', 'C/C++'] },
+      { title: 'Machine Learning & Data', items: ['PyTorch', 'scikit-learn', 'LightGBM', 'XGBoost', 'pandas', 'NumPy', 'SHAP', 'OpenAI API'] },
+      { title: 'Backend & Web', items: ['FastAPI', 'React', 'Node.js', 'Express', 'REST APIs', 'MongoDB', 'MySQL'] },
+      { title: 'Tools & Platforms', items: ['Docker', 'GitHub Actions', 'pytest', 'Git', 'Linux', 'Bash'] },
     ];
 
     const experience = [
       {
-        role: 'IT Support Technician',
-        org: 'Mobile Komak, Ahwaz, Iran',
-        period: 'Sep 2023 – Dec 2024',
-        description: 'Resolved technical issues and optimized system performance for clients, and built Python scripts to automate routine troubleshooting tasks.',
+        role: 'Merchandiser',
+        org: 'Healthy Planet, Toronto',
+        period: 'Aug 2026 – Present',
+        description: 'Track expiry dates and stockroom inventory, and help about 10 customers a day find the right product.',
       },
       {
         role: 'International Peer Supporter',
         org: 'Toronto Metropolitan University',
-        period: 'Apr 2024 – Present',
-        description: 'Supported 150+ international students through personalized mentorship and interactive group activities, improving academic and social integration.',
+        period: 'Jul 2024 – Feb 2026',
+        description: 'Resolved technical issues for 400+ international students and wrote troubleshooting guides that enabled self-service.',
       },
       {
         role: 'President, ISAMET',
         org: "Iranian Students' Association of TMU",
-        period: 'Jul 2024 – Present',
-        description: 'Led weekly executive meetings and organized 15+ cultural events for 100+ attendees, including Yalda Night.',
+        period: 'Apr 2024 – Apr 2026',
+        description: 'Grew the executive team from 6 to 15 and raised event attendance 35% year over year through outreach and digital promotion.',
+      },
+      {
+        role: 'IT Support Technician',
+        org: 'Mobile Komak, Ahwaz, Iran',
+        period: 'Aug 2021 – Feb 2022',
+        description: 'Resolved 50+ hardware, software, and network issues a week, and wrote Python diagnostic scripts that cut troubleshooting time by about 20%.',
       },
     ];
 
     const education = [
       {
-        role: 'MSc Computer Science',
+        role: 'MSc Computer Science, Artificial Intelligence',
         org: 'York University, Lassonde School of Engineering',
-        period: 'In Progress',
-        description: "Project-based Master's program with coursework spanning machine learning, software engineering, and distributed systems.",
+        period: 'Sep 2026 – May 2028 (expected)',
+        description: 'Fall 2026: Data Mining, Machine Learning Theory, Fairness & Bias in AI. Winter 2027: Neural Networks & Deep Learning, Prompting & Evaluation of GenAI, Human-Computer Interaction.',
       },
       {
         role: 'BSc (Honours) Computer Science, Co-op',
         org: 'Toronto Metropolitan University',
-        period: "Graduated · Dean's List 2023–2024",
+        period: "Jan 2023 – Jun 2026 · Dean's List",
         description: 'Relevant coursework: Data Structures and Algorithms, Computer Security, Database Systems.',
       },
     ];
@@ -118,7 +161,7 @@
       );
     }
 
-    function ProjectCard({ title, description, tech, live, github, featured }) {
+    function ProjectCard({ title, description, highlights, image, imageAlt, tech, live, liveNote, github, featured }) {
       return (
         <div className="group relative bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10">
           {featured && (
@@ -128,12 +171,22 @@
           )}
           <h3 className="text-xl font-bold text-slate-100 mb-2 group-hover:text-purple-400 transition-colors">{title}</h3>
           <p className="text-slate-400 text-sm leading-relaxed mb-4">{description}</p>
+          {image && (
+            <img src={image} alt={imageAlt} loading="lazy" className="w-full max-w-2xl rounded-xl border border-slate-800 mb-4" />
+          )}
+          {highlights && (
+            <ul className="list-disc pl-5 space-y-1.5 text-slate-300 text-sm leading-relaxed mb-4 marker:text-purple-400">
+              {highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          )}
           <div className="flex flex-wrap gap-2 mb-4">
             {tech.map((t) => (
               <span key={t} className="px-2.5 py-1 text-xs font-mono bg-slate-800 text-purple-300 rounded-md border border-slate-700">{t}</span>
             ))}
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             {live && (
               <a href={live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm text-slate-300 hover:text-purple-400 transition-colors">
                 <i className="fa-solid fa-arrow-up-right-from-square text-base"></i> Live Demo
@@ -144,6 +197,7 @@
                 <i className="fa-brands fa-github text-base"></i> Code
               </a>
             )}
+            {liveNote && <span className="text-xs text-slate-500 self-center">{liveNote}</span>}
           </div>
         </div>
       );
@@ -222,16 +276,16 @@
                 </span>
               </h1>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-slate-500 mb-6">
-                I build full-stack software.
+                I build and ship ML apps.
               </h2>
               <p className="text-slate-400 max-w-xl text-base md:text-lg leading-relaxed mb-10">
-                MSc Computer Science candidate at York University, building practical, AI-powered web apps and developer tools.
+                MSc Computer Science (AI) student at York University, looking for a 2027 ML/AI engineering internship. I recently built and deployed a Toronto transit-delay predictor.
               </p>
               <div className="flex flex-wrap gap-4">
                 <button onClick={() => scrollTo('#projects')} className="px-6 py-3.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-lg flex items-center gap-2 hover:shadow-lg hover:shadow-purple-500/30 transition-all hover:-translate-y-0.5">
                   View My Work <i className="fa-solid fa-arrow-right text-base"></i>
                 </button>
-                <a href="/SHosseini.pdf" download className="px-6 py-3.5 border border-slate-700 text-slate-200 font-semibold rounded-lg flex items-center gap-2 hover:border-purple-500 hover:text-purple-400 transition-colors">
+                <a href="SHosseini.pdf" download className="px-6 py-3.5 border border-slate-700 text-slate-200 font-semibold rounded-lg flex items-center gap-2 hover:border-purple-500 hover:text-purple-400 transition-colors">
                   Resume <i className="fa-solid fa-download text-base"></i>
                 </a>
                 <button onClick={() => scrollTo('#contact')} className="px-6 py-3.5 border border-slate-700 text-slate-200 font-semibold rounded-lg hover:border-purple-500 hover:text-purple-400 transition-colors">
@@ -245,8 +299,8 @@
             <SectionHeading number="01" title="About Me" />
             <div className="grid md:grid-cols-3 gap-10 mt-10">
               <div className="md:col-span-2 space-y-4 text-slate-400 leading-relaxed">
-                <p>I'm a Computer Science graduate student at York University's Lassonde School of Engineering, building on a BSc (Honours) in Computer Science from Toronto Metropolitan University, where I graduated on the Dean's List.</p>
-                <p>I like building software that's actually useful. Recently that's meant a full-stack app that pairs mood tracking with AI-driven movie recommendations, a task manager with a relational backend, and a handful of smaller tools and games along the way.</p>
+                <p>I'm an MSc Computer Science student specializing in AI at York University's Lassonde School of Engineering, building on a BSc (Honours) in Computer Science from Toronto Metropolitan University, where I graduated on the Dean's List.</p>
+                <p>I like building software that's actually useful. Recently that's meant a live app that predicts TTC delays, team research on making a skin lesion classifier fairer across skin tones, and a full-stack app that recommends movies based on your mood.</p>
                 <p>Outside of code, I split my time between piano, guitar, and learning French — and I'm always looking for the next thing to build.</p>
               </div>
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
@@ -257,7 +311,7 @@
                 </div>
                 <div className="flex items-start gap-3 text-sm text-slate-400">
                   <i className="fa-solid fa-graduation-cap text-purple-400 text-base mt-0.5"></i>
-                  <span>MSc Computer Science, York University</span>
+                  <span>MSc Computer Science (AI), York University</span>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-slate-400">
                   <i className="fa-solid fa-graduation-cap text-purple-400 text-base mt-0.5"></i>
@@ -265,7 +319,7 @@
                 </div>
                 <div className="flex items-start gap-3 text-sm text-slate-400">
                   <i className="fa-solid fa-code text-purple-400 text-base mt-0.5"></i>
-                  <span>Focus: Full-stack development & AI integration</span>
+                  <span>Focus: Applied machine learning & full-stack development</span>
                 </div>
               </div>
             </div>
@@ -273,8 +327,15 @@
 
           <section id="projects" className="relative z-10 max-w-6xl mx-auto px-6 py-20 md:py-28">
             <SectionHeading number="02" title="Projects" />
-            <div className="grid gap-6 mt-10">
-              {projects.map((p) => (
+            <h3 className="text-slate-100 font-semibold text-xl mt-10 mb-6">Machine Learning</h3>
+            <div className="grid gap-6">
+              {mlProjects.map((p) => (
+                <ProjectCard key={p.title} {...p} />
+              ))}
+            </div>
+            <h3 className="text-slate-100 font-semibold text-xl mt-14 mb-6">Web Apps</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              {webProjects.map((p) => (
                 <ProjectCard key={p.title} {...p} />
               ))}
             </div>
@@ -324,7 +385,7 @@
             <p className="text-purple-400 font-mono text-sm mb-3">05. What's Next?</p>
             <h2 className="text-3xl md:text-5xl font-bold text-slate-100 mb-6">Get In Touch</h2>
             <p className="text-slate-400 leading-relaxed mb-10 max-w-xl mx-auto">
-              I'm currently open to full-time software developer roles. Whether you have an opportunity, a question, or just want to chat — my inbox is open.
+              I'm looking for a 2027 ML/AI engineering internship, and I'm open to software developer roles too. Whether you have an opportunity, a question, or just want to chat — my inbox is open.
             </p>
             <a href="mailto:sadra.hosseini.dev@gmail.com" className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-purple-500/30 transition-all hover:-translate-y-0.5 mb-10">
               <i className="fa-solid fa-envelope text-xl"></i> Say Hello
